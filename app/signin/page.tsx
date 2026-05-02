@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { auth } from "@/lib/firebase";
+
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -11,11 +12,15 @@ import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function AuthPage() {
+function AuthForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [isSignup, setIsSignup] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
+  const [name,setName] = useState("");
+
+  const redirect = searchParams.get("redirect") || "/";
 
   const handleGoogleLogin = async () => {
     try {
@@ -27,9 +32,7 @@ export default function AuthPage() {
     }
   };
 
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const redirect = searchParams.get("redirect") || "/";
+  
 
   const handleAuth = async () => {
     try {
@@ -108,5 +111,17 @@ export default function AuthPage() {
         </p>
       </div>
     </div>
+  );
+}
+// 2. Main Export jo Suspense use karega
+export default function AuthPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-lg">Loading...</p>
+      </div>
+    }>
+      <AuthForm />
+    </Suspense>
   );
 }
