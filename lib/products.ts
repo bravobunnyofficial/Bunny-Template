@@ -33,7 +33,7 @@ export const products: Record<string, Product> = {
     free: false,
   },
   "4": {
-    title: "Velentine special",
+    title: "Valentine special",
     price: 29,
     image: "/p4.jpg",
     preview: "https://merry-squirrel-210483.netlify.app/",

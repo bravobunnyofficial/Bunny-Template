@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     "1": "Favorite Person.zip",
     "2": "madam ji.zip",
     "3": "Something Special.zip",
-    "4": "velentine.zip",
+    "4": "valentine.zip",
     "5": "The Complete Phool.zip",
     "6": "Sorry web.zip",
   };
