@@ -81,7 +81,7 @@ export default function ProductCard({ id, title, price, image }: Props) {
           <div className="relative h-[220px] overflow-hidden">
             {/* 🔥 FREE BADGE */}
             {price === 0 && (
-              <span className="absolute top-2 left-2 bg-green-600/90 backdrop-blur text-white text-xs px-3 py-1 rounded-full shadow z-10">
+              <span className="absolute top-2 left-2 bg-green-600/90 backdrop-blur text-white text-xs px-3 py-1 rounded-full shadow">
                 FREE 🎁
               </span>
             )}
