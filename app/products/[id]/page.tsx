@@ -35,7 +35,7 @@ export default function ProductPage({
       key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
       amount: data.amount,
       currency: "INR",
-      name: "Your Store",
+      name: "Bunny Templates 🐰",
       description: product.title,
       order_id: data.id,
 
@@ -159,13 +159,13 @@ export default function ProductPage({
       </div>
 
       {/* GRID */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <div className="relative w-full h-[400px] rounded-2xl overflow-hidden border">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+        <div className="relative h-[220px] overflow-hidden">
           <Image
             src={product.image}
             alt={product.title}
             fill
-            className="object-cover"
+            className="object-contain group-hover:scale-105 transition duration-500"
           />
         </div>
 
@@ -193,9 +193,9 @@ export default function ProductPage({
           <p className="text-xl text-neutral-600">₹{product.price}</p>
 
           <ul className="text-sm text-neutral-500 space-y-1">
-            <li>✔ Instant download</li>
-            <li>✔ Fully customizable</li>
-            <li>✔ Lifetime access</li>
+            <li>✔ Instant Download – No waiting, start instantly 💫</li>
+            <li>✔ Personalize Easily – Make it truly yours ❤️</li>
+            <li>✔ Keep Forever – Reuse anytime, anywhere ♾️</li>
           </ul>
 
           <button
