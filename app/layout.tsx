@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/ui/Header";
 import Script from "next/script";
 import Footer from "@/components/ui/footer";
+import { Analytics } from "@vercel/analytics/next"
 
 
 const geistSans = Geist({
@@ -37,6 +38,7 @@ export default function RootLayout({
 
   {children}
   <Footer />
+  <Analytics />
 <Script
   src="https://checkout.razorpay.com/v1/checkout.js"
   strategy="afterInteractive"
