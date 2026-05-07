@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐰 Bunny Templates
 
-## Getting Started
+A digital template store where you can buy and download 
+ready-made website templates for your special moments.
 
-First, run the development server:
+🌐 **Live Site** — [Visit Bunny Templates](https://the-bunny-templates.vercel.app/)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📌 About This Project
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Bunny Templates is a digital product marketplace built for people who want 
+beautiful, ready-made websites for their special events — without coding 
+from scratch.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Customers can browse templates, make a secure payment, and instantly 
+get a **downloadable ZIP file** with the complete source code.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🎉 Available Template Categories
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- 💍 Proposal & Love Express
+- 🎂 Birthday Surprise
+- 🙏 Apology
+- 🎊 Events & Celebrations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## ⚙️ How It Works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Customer browses templates on the site
+2. Selects a template and clicks purchase
+3. Pays securely via **Razorpay**
+4. Gets an instant **ZIP file download link** with full source code
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🛠️ Built With
+
+![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+
+---
+
+## ✨ Key Features
+
+- 🛍️ Digital product store with multiple template categories
+- 💳 Secure payment via Razorpay
+- 📦 Instant ZIP file download after purchase
+- 📱 Fully responsive design
+- ✨ Clean and modern UI
+
+---
+
+## 👨‍💻 Developer
+
+Made with ❤️ by **Bunny**
+📧 your email here
+🔗 [GitHub](https://github.com/bravobunnyofficial)
