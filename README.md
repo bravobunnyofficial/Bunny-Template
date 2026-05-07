@@ -59,5 +59,5 @@ get a **downloadable ZIP file** with the complete source code.
 ## 👨‍💻 Developer
 
 Made with ❤️ by **Bunny**
-📧 your email here
+📧 bravo.bunny.official@gmail.com
 🔗 [GitHub](https://github.com/bravobunnyofficial)
