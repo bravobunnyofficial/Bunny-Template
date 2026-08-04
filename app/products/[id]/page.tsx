@@ -4,18 +4,47 @@ import { useAuth } from "@/lib/useAuth";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import BackButton from "@/components/ui/BackButton";
-import { useState, use } from "react"; // 'use' ko import kiya params ke liye
+import { useState, use, useEffect } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import { useEffect } from "react";
 import { products } from "@/lib/products";
 
-// ❌ async hataya kyunki ye Client Component hai
 export default function ProductPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const user = useAuth();
+  const router = useRouter();
+
+  // Params unwrap
+  const resolvedParams = use(params);
+  const id = resolvedParams.id;
+  const product = products[id];
+
+  // States
+  const [openPreview, setOpenPreview] = useState(false);
+  const [purchased, setPurchased] = useState(false);
+  // 🔥 Download loading state
+  const [isDownloading, setIsDownloading] = useState(false);
+
+  useEffect(() => {
+    const checkPurchase = async () => {
+      if (!user) return;
+
+      const snapshot = await getDocs(collection(db, "orders"));
+      const found = snapshot.docs.find(
+        (doc) => doc.data().userId === user.uid && doc.data().productId === id
+      );
+
+      if (found) {
+        setPurchased(true);
+      }
+    };
+
+    checkPurchase();
+  }, [user, id]);
+
   const handlePayment = async () => {
     if (!user) {
       router.push(`/signin?redirect=/products/${id}`);
@@ -39,10 +68,8 @@ export default function ProductPage({
       description: product.title,
       order_id: data.id,
 
-      // 👇 यहीं डालना है
       handler: async function (response: any) {
         alert("Payment Successful 🎉");
-
         setPurchased(true);
 
         await fetch("/api/save-order", {
@@ -66,47 +93,16 @@ export default function ProductPage({
     const rzp = new (window as any).Razorpay(options);
     rzp.open();
   };
-  const user = useAuth();
-  const router = useRouter();
+
   const handlePreview = () => {
     if (!user) {
       router.push(`/signin?redirect=/products/${id}`);
       return;
     }
-
     setOpenPreview(true);
   };
 
-  // ✅ 1. Params ko unwrap karein (Next.js 15 style)
-  const resolvedParams = use(params);
-  const id = resolvedParams.id;
-
-  const product = products[id];
-
-  // ✅ 2. State ko function ke andar rakhein
-  const [openPreview, setOpenPreview] = useState(false);
-
-  //Purchased check state
-  const [purchased, setPurchased] = useState(false);
-
-  useEffect(() => {
-    const checkPurchase = async () => {
-      if (!user) return;
-
-      const snapshot = await getDocs(collection(db, "orders"));
-
-      const found = snapshot.docs.find(
-        (doc) => doc.data().userId === user.uid && doc.data().productId === id,
-      );
-
-      if (found) {
-        setPurchased(true);
-      }
-    };
-
-    checkPurchase();
-  }, [user, id]);
-
+  // 🔥 Updated Download Handler with Loading Feedback
   const handleDownload = async () => {
     if (!user) {
       router.push(`/signin?redirect=/products/${id}`);
@@ -119,36 +115,49 @@ export default function ProductPage({
       return;
     }
 
-    const res = await fetch("/api/download", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        userId: user.uid,
-        productId: id,
-      }),
-    });
+    try {
+      setIsDownloading(true); // ⏳ Loading start
 
-    if (!res.ok) {
-      alert("You have not purchased this product ❌");
-      return;
+      const res = await fetch("/api/download", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          userId: user.uid,
+          productId: id,
+        }),
+      });
+
+      if (!res.ok) {
+        alert("You have not purchased this product ❌");
+        setIsDownloading(false);
+        return;
+      }
+
+      // ZIP file receive
+      const blob = await res.blob();
+
+      // Download trigger
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = product.title + ".zip";
+      document.body.appendChild(a);
+      a.click();
+      
+      // Cleanup
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+
+    } catch (error) {
+      console.error("Download failed:", error);
+      alert("Something went wrong during download!");
+    } finally {
+      setIsDownloading(false); // 🛑 Loading end
     }
-
-    // 🔥 ZIP file receive karo
-    const blob = await res.blob();
-
-    // 🔥 download trigger
-    const url = window.URL.createObjectURL(blob);
-
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = product.title + ".zip";
-    a.click();
-    window.URL.revokeObjectURL(url);
   };
 
-  // Agar product na mile toh safe check
   if (!product) return <div className="p-10">Product not found!</div>;
 
   return (
@@ -208,21 +217,33 @@ export default function ProductPage({
           {product.price === 0 ? (
             <button
               onClick={handleDownload}
-              className="bg-green-600 text-white px-6 py-3 rounded-xl w-full"
+              className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl w-full transition font-medium"
             >
               Download 🎁
             </button>
           ) : purchased ? (
             <button
               onClick={handleDownload}
-              className="bg-green-600 text-white px-6 py-3 rounded-xl w-full"
+              disabled={isDownloading}
+              className={`px-6 py-3 rounded-xl w-full text-white font-medium transition flex items-center justify-center gap-2 ${
+                isDownloading
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-green-600 hover:bg-green-700"
+              }`}
             >
-              Download 🚀
+              {isDownloading ? (
+                <>
+                  <span className="animate-spin border-2 border-white border-t-transparent rounded-full w-4 h-4"></span>
+                  Downloading... ⏳
+                </>
+              ) : (
+                "Download 🚀"
+              )}
             </button>
           ) : (
             <button
               onClick={handlePayment}
-              className="bg-black text-white px-6 py-3 rounded-xl w-full"
+              className="bg-black text-white px-6 py-3 rounded-xl w-full hover:bg-neutral-800 transition font-medium"
             >
               Buy Now
             </button>
