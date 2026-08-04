@@ -56,4 +56,12 @@ export const products: Record<string, Product> = {
     category: "Social",
     free: false,
   },
+  "7": {
+    title: "A 3D Birthday room",
+    price: 59,
+    image: "/p7.jpg",
+    preview: "https://3-d-birthday-site.vercel.app/",
+    category: "Social",
+    free: false,
+  },
 };

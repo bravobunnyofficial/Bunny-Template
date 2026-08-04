@@ -78,7 +78,7 @@ export default function ProductCard({ id, title, price, image }: Props) {
       <Link href={`/products/${id}`}>
         <div className="group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden cursor-pointer">
           {/* IMAGE */}
-          <div className="relative h-[220px] overflow-hidden bg-[#fafafa">
+          <div className="relative h-[220px] overflow-hidden bg-[#fafafa]">
             {/* 🔥 FREE BADGE */}
             {price === 0 && (
               <span className="absolute top-2 left-2 bg-green-600/90 backdrop-blur text-white text-xs px-3 py-1 rounded-full shadow z-10">
