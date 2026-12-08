@@ -1,36 +1,66 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-.dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-}
-
+:root { --background: #fffaf7; --foreground: #211b27; }
+.dark { --background: #17131d; --foreground: #f8f4fb; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background: radial-gradient(circle at 8% 3%, rgba(255, 215, 225, .72), transparent 24rem), radial-gradient(circle at 93% 8%, rgba(224, 210, 255, .68), transparent 28rem), var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: #e9b7d7; color: #211b27; }
 
-@keyframes gradient {
-  0% { background-position: 0% }
-  50% { background-position: 100% }
-  100% { background-position: 0% }
-}
-
-.animate-gradient {
-  animation: gradient 10s ease infinite;
-}
-@keyframes gradientMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* Shared dark-mode surfaces. These cover the existing light-first Tailwind
+   components while keeping the rose/violet brand palette readable. */
+.dark {
+  color-scheme: dark;
 }
 
-.animate-gradient {
-  animation: gradientMove 5s ease infinite;
+.dark body {
+  background: radial-gradient(circle at 8% 3%, rgba(113, 49, 83, .34), transparent 24rem), radial-gradient(circle at 93% 8%, rgba(79, 57, 123, .32), transparent 28rem), var(--background);
 }
+
+.dark .bg-white,
+.dark [class*="bg-white/"] {
+  background-color: rgba(37, 30, 44, .92) !important;
+}
+
+.dark .bg-neutral-50,
+.dark [class*="bg-neutral-50/"] { background-color: #231e29 !important; }
+.dark .bg-neutral-100 { background-color: #302938 !important; }
+.dark .bg-rose-50 { background-color: #3d2635 !important; }
+.dark .bg-rose-100,
+.dark [class*="bg-rose-100/"] { background-color: #513044 !important; }
+.dark .bg-violet-100 { background-color: #352e55 !important; }
+.dark [class*="bg-[#fffaf7]"] { background-color: #211b27 !important; }
+
+.dark .from-rose-50 { --tw-gradient-from: #3d2635 var(--tw-gradient-from-position) !important; }
+.dark .from-violet-50 { --tw-gradient-from: #2e2948 var(--tw-gradient-from-position) !important; }
+.dark .to-violet-100 { --tw-gradient-to: #30294c var(--tw-gradient-to-position) !important; }
+.dark .to-rose-50 { --tw-gradient-to: #3d2635 var(--tw-gradient-to-position) !important; }
+
+.dark .text-neutral-900,
+.dark .text-neutral-800,
+.dark .text-black { color: #f8f4fb !important; }
+.dark .text-neutral-700 { color: #eee7f2 !important; }
+.dark .text-neutral-600 { color: #d6cbdc !important; }
+.dark .text-neutral-500 { color: #bdb1c5 !important; }
+.dark .text-neutral-400 { color: #a99bac !important; }
+
+.dark .border-neutral-100,
+.dark .border-neutral-200,
+.dark .border-white,
+.dark [class*="border-white/"] { border-color: rgba(255, 255, 255, .12) !important; }
+
+.dark input,
+.dark textarea {
+  color: #f8f4fb;
+  caret-color: #fda4af;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder { color: #9e90a5 !important; }

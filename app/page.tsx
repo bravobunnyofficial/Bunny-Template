@@ -1,72 +1,46 @@
 "use client";
 
 import ProductCard from "@/components/ui/ProductCard";
+import { Download, Heart, Search, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { products } from "@/lib/products";
 
-export default function Home() {
-  // 🔥 convert object → array
-  const productList = Object.entries(products).map(([id, data]) => ({
-    id,
-    ...data,
-  }));
+const categories = ["All", "Social", "UI", "Productivity"];
 
-  // 🔥 STATE
+export default function Home() {
+  const productList = Object.entries(products).map(([id, data]) => ({ id, ...data }));
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
-
-  // 🔥 FILTER LOGIC
-  const filteredProducts = productList.filter((p) => {
-    const matchCategory = category === "All" || p.category === category;
-    const matchSearch = p.title
-      .toLowerCase()
-      .includes(search.toLowerCase());
-
-    return matchCategory && matchSearch;
-  });
+  const filteredProducts = productList.filter((product) =>
+    (category === "All" || product.category === category) && product.title.toLowerCase().includes(search.toLowerCase()),
+  );
 
   return (
-    <div className="p-4">
-      <h1 className="text-3xl md:text-4xl font-bold mb-4 flex justify-center text-center italic tracking-tight">
-  <span className="bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-[length:200%_200%] animate-gradient bg-clip-text text-transparent">
-    Make Every Moment Special 💫
-  </span>
-</h1>
+    <main className="mx-auto w-full max-w-7xl px-4 pb-20 pt-7 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/65 px-6 py-14 shadow-[0_20px_60px_-35px_rgba(83,43,102,.5)] backdrop-blur sm:px-12 md:py-20">
+        <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-rose-200/60 blur-3xl" />
+        <div className="relative mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold uppercase tracking-[.14em] text-rose-600"><Sparkles size={14} /> Made for meaningful moments</span>
+          <h1 className="mt-6 text-4xl font-semibold tracking-[-.055em] text-neutral-900 sm:text-6xl">Turn a feeling into <span className="text-rose-500">something unforgettable.</span></h1>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-neutral-600 sm:text-lg">Thoughtful digital templates for birthdays, apologies, confessions, and every moment that deserves a little more care.</p>
+          <a href="#templates" className="mt-8 inline-flex items-center rounded-full bg-neutral-900 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-rose-500">Explore templates</a>
+        </div>
+      </section>
 
-      <input
-        type="text"
-        placeholder="Search templates..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="w-full mb-6 px-4 py-2 border rounded-xl outline-none focus:ring-2 focus:ring-black"
-      />
-
-      <div className="flex gap-3 mb-6 flex-wrap justify-center">
-        {["All", "Social", "UI", "Productivity"].map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setCategory(cat)}
-            className={`px-4 py-1 rounded-full border text-sm ${
-              category === cat ? "bg-black text-white" : "bg-white text-black"
-            }`}
-          >
-            {cat}
-          </button>
+      <section className="grid gap-3 py-8 sm:grid-cols-3">
+        {[{ icon: Sparkles, title: "Made to feel personal", text: "Memorable designs for real emotions." }, { icon: Download, title: "Instant access", text: "Download and share in minutes." }, { icon: Heart, title: "Keep forever", text: "Your purchase is always yours." }].map(({ icon: Icon, title, text }) => (
+          <div key={title} className="flex gap-4 rounded-2xl border border-white/70 bg-white/55 p-5 backdrop-blur"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-rose-100 text-rose-500"><Icon size={19} /></span><div><h2 className="font-semibold">{title}</h2><p className="mt-1 text-sm text-neutral-500">{text}</p></div></div>
         ))}
-      </div>
+      </section>
 
-      {/* ✅ ONLY HERE mapping hona chahiye */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {filteredProducts.map((p) => (
-          <ProductCard
-            key={p.id}
-            id={p.id}
-            title={p.title}
-            price={p.price}
-            image={p.image}
-          />
-        ))}
-      </div>
-    </div>
+      <section id="templates" className="scroll-mt-24 pt-8">
+        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-rose-500">Curated collection</p><h2 className="mt-2 text-3xl font-semibold tracking-tight">Find the right words</h2></div><p className="text-sm text-neutral-500">{filteredProducts.length} template{filteredProducts.length === 1 ? "" : "s"} to explore</p></div>
+        <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <label className="flex w-full max-w-md items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-4 py-3 shadow-sm focus-within:border-rose-300 focus-within:ring-4 focus-within:ring-rose-100"><Search size={19} className="text-neutral-400" /><input type="search" placeholder="Search a feeling, occasion, or template..." value={search} onChange={(event) => setSearch(event.target.value)} className="w-full bg-transparent text-sm outline-none placeholder:text-neutral-400" /></label>
+          <div className="flex flex-wrap gap-2">{categories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`rounded-full px-4 py-2 text-sm font-medium transition ${category === item ? "bg-neutral-900 text-white shadow-lg shadow-neutral-900/15" : "border border-neutral-200 bg-white text-neutral-600 hover:border-rose-200 hover:text-rose-600"}`}>{item}</button>)}</div>
+        </div>
+        {filteredProducts.length ? <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{filteredProducts.map((product) => <ProductCard key={product.id} {...product} />)}</div> : <div className="mt-8 rounded-3xl border border-dashed border-neutral-300 bg-white/60 py-16 text-center"><p className="font-semibold">No templates match that search.</p><button onClick={() => { setSearch(""); setCategory("All"); }} className="mt-3 text-sm font-medium text-rose-500 underline underline-offset-4">Reset filters</button></div>}
+      </section>
+    </main>
   );
 }
