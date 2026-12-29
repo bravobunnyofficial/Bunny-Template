@@ -60,7 +60,7 @@ export default function Header() {
               <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
             </button>
             {openProfile && (
-              <div className="absolute right-0 z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-[1.5rem] border border-white/80 bg-white/95 p-2 shadow-2xl shadow-neutral-900/15 backdrop-blur-xl">
+              <div className="fixed left-4 right-4 top-[4.5rem] z-50 mx-auto max-w-[22rem] sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mx-0 sm:mt-3 overflow-hidden rounded-[1.5rem] border border-white/80 bg-white/95 p-2 shadow-2xl shadow-neutral-900/15 backdrop-blur-xl">
                 <div className="relative overflow-hidden rounded-[1.1rem] bg-gradient-to-br from-rose-100 via-white to-violet-100 p-4">
                   <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-rose-200/70 blur-2xl" />
                   <div className="relative flex items-center gap-3"><img src={user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email || "User")}`} alt="" className="h-12 w-12 rounded-2xl border-2 border-white object-cover shadow-sm" referrerPolicy="no-referrer" /><div className="min-w-0"><p className="truncate text-sm font-semibold">{user.displayName || "Your account"}</p><p className="truncate text-xs text-neutral-500">{user.email}</p><span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white/80 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-rose-600"><Sparkles size={11} /> Bunny member</span></div></div>
